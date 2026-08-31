@@ -1,7 +1,18 @@
 from fastapi import APIRouter
 
-from app.api.routes import health
+from app.api.routes.health import router as health_router
+from app.api.routes.auth import router as auth_router
 
-api_router = APIRouter(prefix="/api/v1")
+from app.api.routes.user import router as users_router
+from app.api.routes.documents import router as documents_router
+from app.api.routes.search import router as search_router
+from app.api.routes import chat
 
-api_router.include_router(health.router)
+api_router = APIRouter()
+
+api_router.include_router(health_router)
+api_router.include_router(auth_router)
+api_router.include_router(search_router)
+api_router.include_router(chat.router)
+api_router.include_router(users_router)
+api_router.include_router(documents_router)
